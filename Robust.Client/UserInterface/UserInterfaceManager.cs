@@ -37,7 +37,7 @@ namespace Robust.Client.UserInterface
         [Dependency] private IDependencyCollection _rootDependencies = default!;
         [Dependency] private IInputManager _inputManager = default!;
         [Dependency] private IFontManager _fontManager = default!;
-        [Dependency] private IClydeInternal _clyde = default!;
+        [Dependency] private IWindowManagerInternal _clyde = default!;
         [Dependency] private IResourceCache _resourceCache = default!;
         [Dependency] private IEyeManager _eyeManager = default!;
         [Dependency] private IStateManager _stateManager = default!;

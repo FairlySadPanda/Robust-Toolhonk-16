@@ -5,9 +5,9 @@ namespace Robust.Client.GameObjects;
 
 internal sealed class GridRenderingSystem : EntitySystem
 {
-    private readonly IClydeInternal _clyde;
+    private readonly IWindowManagerInternal _clyde;
 
-    public GridRenderingSystem(IClydeInternal clyde)
+    public GridRenderingSystem(IWindowManagerInternal clyde)
     {
         _clyde = clyde;
     }

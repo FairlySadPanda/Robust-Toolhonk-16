@@ -18,7 +18,7 @@ namespace Robust.Client.UserInterface.CustomControls.DebugMonitorControls
         [Dependency] private IEyeManager _eyeManager = default!;
         [Dependency] private IInputManager _inputManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
-        [Dependency] private IClyde _displayManager = default!;
+        [Dependency] private IWindowManager _displayManager = default!;
         [Dependency] private IMapManager _mapManager = default!;
         [Dependency] private IBaseClient _baseClient = default!;
 

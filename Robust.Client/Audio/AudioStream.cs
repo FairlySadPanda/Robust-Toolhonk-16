@@ -16,13 +16,13 @@ public sealed class AudioStream : IDisposable
     internal int BufferId { get; }
 
     public TimeSpan Length { get; }
-    internal IClydeHandle? ClydeHandle { get; }
+    internal IHandle? ClydeHandle { get; }
     public string? Name { get; }
     public string? Title { get; }
     public string? Artist { get; }
     public int ChannelCount { get; }
 
-    internal AudioStream(IAudioInternal internalAudio, int bufferId, IClydeHandle? handle, TimeSpan length, int channelCount, string? name = null, string? title = null, string? artist = null)
+    internal AudioStream(IAudioInternal internalAudio, int bufferId, IHandle? handle, TimeSpan length, int channelCount, string? name = null, string? title = null, string? artist = null)
     {
         _audio = internalAudio;
         BufferId = bufferId;

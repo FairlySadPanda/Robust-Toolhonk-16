@@ -13,7 +13,7 @@ namespace Robust.Client.Graphics.Clyde
     internal sealed partial class Clyde
     {
         // Use WeakReference here instead of a separate Loaded* object since these only contain managed objects.
-        private readonly Dictionary<ClydeHandle, WeakReference<Viewport>> _viewports =
+        private readonly Dictionary<Handle, WeakReference<Viewport>> _viewports =
             new();
 
         private long _nextViewportId = 1;
@@ -39,7 +39,7 @@ namespace Robust.Client.Graphics.Clyde
             return viewport;
         }
 
-        IClydeViewport IClyde.CreateViewport(Vector2i size, TextureSampleParameters? sampleParameters, string? name)
+        IViewport IWindowManager.CreateViewport(Vector2i size, TextureSampleParameters? sampleParameters, string? name)
         {
             return CreateViewport(size, sampleParameters, name);
         }
@@ -102,9 +102,9 @@ namespace Robust.Client.Graphics.Clyde
         }
 #endif // TOOLS
 
-        private sealed class Viewport : IClydeViewport
+        private sealed class Viewport : IViewport
         {
-            private readonly ClydeHandle _handle;
+            private readonly Handle _handle;
             private readonly Clyde _clyde;
 
             // Primary render target.
@@ -127,7 +127,7 @@ namespace Robust.Client.Graphics.Clyde
 
             public string? Name { get; }
 
-            public Viewport(long id, ClydeHandle handle, string? name, Clyde clyde)
+            public Viewport(long id, Handle handle, string? name, Clyde clyde)
             {
                 Name = name;
                 _handle = handle;
@@ -143,7 +143,7 @@ namespace Robust.Client.Graphics.Clyde
             public bool AutomaticRender { get; set; }
             public long Id { get; }
 
-            void IClydeViewport.Render()
+            void IViewport.Render()
             {
                 _clyde.RenderViewport(this);
             }
@@ -250,14 +250,14 @@ namespace Robust.Client.Graphics.Clyde
                 ClearCachedResources?.Invoke(MakeClearEvent(referenceSelf: true));
             }
 
-            IRenderTexture IClydeViewport.RenderTarget => RenderTarget;
-            IRenderTexture IClydeViewport.LightRenderTarget => LightRenderTarget;
+            IRenderTexture IViewport.RenderTarget => RenderTarget;
+            IRenderTexture IViewport.LightRenderTarget => LightRenderTarget;
             public IEye? Eye { get; set; }
         }
 
         private sealed class ViewportDisposeData
         {
-            public ClydeHandle Handle;
+            public Handle Handle;
             public long Id;
             public Action<ClearCachedViewportResourcesEvent>? ClearEvent;
             public ClearCachedViewportResourcesEvent ClearEventData;

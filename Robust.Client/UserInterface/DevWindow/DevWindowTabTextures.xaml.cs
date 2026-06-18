@@ -17,7 +17,7 @@ namespace Robust.Client.UserInterface;
 [GenerateTypedNameReferences]
 internal sealed partial class DevWindowTabTextures : Control
 {
-    [Dependency] private IClydeInternal _clyde = null!;
+    [Dependency] private IWindowManagerInternal _clyde = null!;
     [Dependency] private ILocalizationManager _loc = null!;
 
     public DevWindowTabTextures()
@@ -86,7 +86,7 @@ internal sealed partial class DevWindowTabTextures : Control
             _loc.GetString("dev-window-tab-textures-summary", ("bytes", ByteHelpers.FormatBytes(total)));
     }
 
-    private void SelectTexture(Clyde.LoadedTexture loaded, Clyde.ClydeTexture texture)
+    private void SelectTexture(LoadedTexture loaded, OwnedTexture texture)
     {
         SelectedTextureDisplay.Texture = texture;
         SelectedTextureInfo.Text = _loc.GetString("dev-window-tab-textures-info",
@@ -100,7 +100,7 @@ internal sealed partial class DevWindowTabTextures : Control
 
     private sealed class TextureEntry : Control
     {
-        public TextureEntry(Clyde.LoadedTexture loaded, Clyde.ClydeTexture texture)
+        public TextureEntry(LoadedTexture loaded, OwnedTexture texture)
         {
             SetHeight = 64;
 

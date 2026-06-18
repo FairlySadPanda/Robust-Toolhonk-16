@@ -911,7 +911,7 @@ namespace Robust.Client.Console.Commands
 
     internal sealed partial class ClydeDebugLayerCommand : LocalizedCommands
     {
-        [Dependency] private IClydeInternal _clyde = default!;
+        [Dependency] private IWindowManagerInternal _clyde = default!;
 
         public override string Command => "cldbglyr";
 
@@ -919,22 +919,22 @@ namespace Robust.Client.Console.Commands
         {
             if (args.Length < 1)
             {
-                _clyde.DebugLayers = ClydeDebugLayers.None;
+                _clyde.DebugLayers = DebugLayers.None;
                 return;
             }
 
             _clyde.DebugLayers = args[0] switch
             {
-                "fov" => ClydeDebugLayers.Fov,
-                "light" => ClydeDebugLayers.Light,
-                _ => ClydeDebugLayers.None
+                "fov" => DebugLayers.Fov,
+                "light" => DebugLayers.Light,
+                _ => DebugLayers.None
             };
         }
     }
 
     internal sealed partial class GetKeyInfoCommand : LocalizedCommands
     {
-        [Dependency] private IClydeInternal _clyde = default!;
+        [Dependency] private IWindowManagerInternal _clyde = default!;
 
         public override string Command => "keyinfo";
 

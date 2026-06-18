@@ -7,7 +7,7 @@ using Robust.Shared.IoC;
 
 namespace Robust.Client.UserInterface;
 
-internal sealed class FileDialogManager(IClydeInternal clyde) : IFileDialogManager
+internal sealed class FileDialogManager(IWindowManagerInternal clyde) : IFileDialogManager
 {
     public async Task<Stream?> OpenFile(
         FileDialogFilters? filters = null,

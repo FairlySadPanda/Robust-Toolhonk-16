@@ -14,7 +14,7 @@ namespace Robust.Client.UserInterface.Controls
     [Virtual]
     public partial class OSWindow : Control
     {
-        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IWindowManager _clyde = default!;
 
         private string _title = "Window";
         private WindowRoot? _root;

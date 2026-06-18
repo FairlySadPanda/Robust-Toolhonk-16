@@ -1,6 +1,6 @@
 namespace Robust.Shared.Graphics;
 
-internal interface IClydeHandle
+internal interface IHandle
 {
     long Value { get; }
 }

@@ -132,7 +132,7 @@ internal partial class AudioManager
 
         _checkAlError();
 
-        var handle = new ClydeHandle(_audioSampleBuffers.Count);
+        var handle = new Handle(_audioSampleBuffers.Count);
         _audioSampleBuffers.Add(buffer, new LoadedAudioSample(buffer));
         var length = TimeSpan.FromSeconds(vorbis.TotalSamples / (double) vorbis.SampleRate);
         return new AudioStream(this, buffer, handle, length, (int) vorbis.Channels, name, vorbis.Title, vorbis.Artist);
@@ -191,7 +191,7 @@ internal partial class AudioManager
 
         _checkAlError();
 
-        var handle = new ClydeHandle(_audioSampleBuffers.Count);
+        var handle = new Handle(_audioSampleBuffers.Count);
         _audioSampleBuffers.Add(buffer, new LoadedAudioSample(buffer));
         var length = TimeSpan.FromSeconds(wav.Data.Length / (double) wav.BlockAlign / wav.SampleRate);
         return new AudioStream(this, buffer, handle, length, wav.NumChannels, name);
@@ -221,7 +221,7 @@ internal partial class AudioManager
 
         _checkAlError();
 
-        var handle = new ClydeHandle(_audioSampleBuffers.Count);
+        var handle = new Handle(_audioSampleBuffers.Count);
         var length = TimeSpan.FromSeconds((double) samples.Length / channels / sampleRate);
         _audioSampleBuffers.Add(buffer, new LoadedAudioSample(buffer));
         return new AudioStream(this, buffer, handle, length, channels, name);

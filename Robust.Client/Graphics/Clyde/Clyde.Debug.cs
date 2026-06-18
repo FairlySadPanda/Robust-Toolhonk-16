@@ -10,12 +10,12 @@ namespace Robust.Client.Graphics.Clyde
             string Vendor,
             string VersionString,
             bool Overriding,
-            string WindowingApi) : IClydeDebugInfo;
+            string WindowingApi) : IDebugInfo;
 
-        private sealed class ClydeDebugStats : IClydeDebugStats
+        private sealed class ClydeDebugStats : IDebugStats
         {
             public int LastGLDrawCalls { get; set; }
-            public int LastClydeDrawCalls { get; set; }
+            public int LastDrawCalls { get; set; }
             public int LastBatches { get; set; }
             public (int vertices, int indices) LargestBatchSize => (LargestBatchVertices, LargestBatchIndices);
             public int LargestBatchVertices { get; set; }
@@ -28,7 +28,7 @@ namespace Robust.Client.Graphics.Clyde
             public void Reset()
             {
                 LastGLDrawCalls = 0;
-                LastClydeDrawCalls = 0;
+                LastDrawCalls = 0;
                 LastBatches = 0;
                 LargestBatchVertices = 0;
                 LargestBatchIndices = 0;

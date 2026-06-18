@@ -22,7 +22,7 @@ namespace Robust.Client.Graphics
         /// </summary>
         public const int PixelsPerMeter = 32;
 
-        [Dependency] private IClyde _displayManager = default!;
+        [Dependency] private IWindowManager _displayManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private IUserInterfaceManager _uiManager = default!;
         private ISawmill _logMill = default!;

@@ -56,8 +56,8 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        private void CopyRenderTargetPixels<T>(
-            ClydeHandle renderTarget,
+        public void CopyRenderTargetPixels<T>(
+            Handle renderTarget,
             UIBox2i? subRegion,
             CopyPixelsDelegate<T> callback)
             where T : unmanaged, IPixel<T>
@@ -86,7 +86,7 @@ namespace Robust.Client.Graphics.Clyde
                 _ => throw new ArgumentException("Unsupported pixel type.")
             };
 
-            var size = ClydeBase.ClampSubRegion(fbSize, subRegion);
+            var size = IWindowManager.ClampSubRegion(fbSize, subRegion);
 
             var bufferLength = size.X * size.Y;
             if (!(_hasGLFenceSync && HasGLAnyMapBuffer && _hasGLPixelBufferObjects))

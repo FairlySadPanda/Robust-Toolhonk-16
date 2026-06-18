@@ -41,7 +41,7 @@ namespace Robust.Client.UserInterface.CustomControls
         ///     Returns a matrix that can be used to perform the <see cref="WorldToScreen(Vector2)"/> transformations.
         /// </summary>
         /// <remarks>
-        ///     This is generally just be a combination of <see cref="IClydeViewport.GetWorldToLocalMatrix"/> and <see cref="GetLocalToScreenMatrix"/>
+        ///     This is generally just be a combination of <see cref="IViewport.GetWorldToLocalMatrix"/> and <see cref="GetLocalToScreenMatrix"/>
         /// </remarks>
         Matrix3x2 GetWorldToScreenMatrix();
 

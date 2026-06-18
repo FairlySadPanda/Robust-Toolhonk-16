@@ -129,7 +129,7 @@ namespace Robust.Client.Graphics.Clyde
             var prevWidth = width;
             var prevHeight = height;
 
-            IClydeMonitor? monitor = null;
+            IMonitor? monitor = null;
             var fullscreen = false;
 
             if (_windowMode == WindowMode.Fullscreen)
@@ -282,7 +282,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing!.WindowSetTitle(_mainWindow!, title);
         }
 
-        public void SetWindowMonitor(IClydeMonitor monitor)
+        public void SetWindowMonitor(IMonitor monitor)
         {
             DebugTools.AssertNotNull(_windowing);
             DebugTools.AssertNotNull(_mainWindow);
@@ -429,7 +429,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing?.ClipboardSetText(_mainWindow!, text);
         }
 
-        public IEnumerable<IClydeMonitor> EnumerateMonitors()
+        public IEnumerable<IMonitor> EnumerateMonitors()
         {
             return _monitorHandles.Values;
         }
@@ -507,7 +507,7 @@ namespace Robust.Client.Graphics.Clyde
             public Action<WindowResizedEventArgs>? Resized;
         }
 
-        private sealed class WindowHandle : IClydeWindowInternal
+        private sealed class WindowHandle : IWindowInternal
         {
             // So funny story
             // When this class was a record, the C# compiler on .NET 5 stack overflowed
@@ -609,7 +609,7 @@ namespace Robust.Client.Graphics.Clyde
             public nint? WindowsHWnd => _clyde._windowing!.WindowGetWin32Window(Reg);
         }
 
-        private sealed class MonitorHandle : IClydeMonitor
+        private sealed class MonitorHandle : IMonitor
         {
             public MonitorHandle(int id, string name, Vector2i size, int refreshRate, VideoMode[] videoModes)
             {

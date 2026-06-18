@@ -19,7 +19,7 @@ namespace Robust.Client.Graphics
         private const int SheetWidth = 256;
         private const int SheetHeight = 256;
 
-        private readonly IClyde _clyde;
+        private readonly IWindowManager _window;
         private readonly ISawmill _sawmill;
 
         private uint _baseFontDpi = 96;
@@ -29,9 +29,9 @@ namespace Robust.Client.Graphics
         private readonly Dictionary<(FontFaceHandle, int fontSize), FontInstanceHandle> _loadedInstances =
             new();
 
-        public FontManager(IClyde clyde, ILogManager logManager)
+        public FontManager(IWindowManager window, ILogManager logManager)
         {
-            _clyde = clyde;
+            _window = window;
             _library = new Library();
             _sawmill = logManager.GetSawmill("font");
         }
@@ -234,7 +234,7 @@ namespace Robust.Client.Graphics
 
             OwnedTexture GenSheet()
             {
-                var sheet = _clyde.CreateBlankTexture<A8>((SheetWidth, SheetHeight),
+                var sheet = _window.CreateBlankTexture<A8>((SheetWidth, SheetHeight),
                     $"font-{face.FamilyName}-{instance.Size}-{(uint) (_baseFontDpi * scale)}-sheet{scaled.AtlasTextures.Count}");
                 scaled.AtlasTextures.Add(sheet);
                 return sheet;

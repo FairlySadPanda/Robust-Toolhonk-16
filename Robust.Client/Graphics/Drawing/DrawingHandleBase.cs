@@ -232,7 +232,7 @@ namespace Robust.Client.Graphics
 
     /// <summary>
     ///     2D Vertex that contains position and UV coordinates, and a modulation colour (Linear!!!)
-    ///     NOTE: This is directly cast into Clyde Vertex2D!!!!
+    ///     NOTE: This is directly cast into Vertex2D!!!!
     /// </summary>
     [StructLayout(LayoutKind.Sequential)]
     public struct DrawVertexUV2DColor

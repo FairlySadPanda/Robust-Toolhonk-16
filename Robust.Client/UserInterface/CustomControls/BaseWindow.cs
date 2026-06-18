@@ -243,7 +243,7 @@ namespace Robust.Client.UserInterface.CustomControls
         /// <summary>
         /// Opens a window and centers it relative to the screen position.
         /// </summary>
-        public void OpenScreenAt(Vector2 relativePosition, IClyde clyde)
+        public void OpenScreenAt(Vector2 relativePosition, IWindowManager clyde)
         {
             var adjusted = relativePosition / clyde.ScreenSize;
             OpenCenteredAt(adjusted);

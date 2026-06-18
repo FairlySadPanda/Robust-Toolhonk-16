@@ -16,7 +16,7 @@ namespace Robust.Client.UserInterface;
 [GenerateTypedNameReferences]
 public sealed partial class DevWindowTabUI : Control
 {
-    [Dependency] private IClydeInternal _clyde = default!;
+    [Dependency] private IWindowManagerInternal _clyde = default!;
     [Dependency] private IInputManager _input = default!;
 
     public Control? SelectedControl { get; private set; }

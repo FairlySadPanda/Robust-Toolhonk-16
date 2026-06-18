@@ -236,9 +236,9 @@ namespace Robust.Client.GameObjects
     public sealed class BeforePostShaderRenderEvent : EntityEventArgs
     {
         public readonly SpriteComponent Sprite;
-        public readonly IClydeViewport Viewport;
+        public readonly IViewport Viewport;
 
-        public BeforePostShaderRenderEvent(SpriteComponent sprite, IClydeViewport viewport)
+        public BeforePostShaderRenderEvent(SpriteComponent sprite, IViewport viewport)
         {
             Sprite = sprite;
             Viewport = viewport;

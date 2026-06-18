@@ -24,7 +24,7 @@ namespace Robust.Client.Graphics.Clyde
     // The idea is this shouldn't contain too much GL specific stuff.
     internal partial class Clyde
     {
-        public ClydeDebugLayers DebugLayers { get; set; }
+        public DebugLayers DebugLayers { get; set; }
 
         // TODO allow this scale to be passed with PostShader as variable
         /// <summary>
@@ -111,7 +111,7 @@ namespace Robust.Client.Graphics.Clyde
             using (_prof.Group("Stats"))
             {
                 _prof.WriteValue("GL Draw Calls", ProfData.Int32(_debugStats.LastGLDrawCalls));
-                _prof.WriteValue("Clyde Draw Calls", ProfData.Int32(_debugStats.LastClydeDrawCalls));
+                _prof.WriteValue("Clyde Draw Calls", ProfData.Int32(_debugStats.LastDrawCalls));
                 _prof.WriteValue("Batches", ProfData.Int32(_debugStats.LastBatches));
                 _prof.WriteValue("Max Batch Verts", ProfData.Int32(_debugStats.LargestBatchVertices));
                 _prof.WriteValue("Max Batch Idxes", ProfData.Int32(_debugStats.LargestBatchIndices));
@@ -265,7 +265,7 @@ namespace Robust.Client.Graphics.Clyde
         }
 
         private ClydeTexture? ScreenBufferTexture;
-        private GLHandle screenBufferHandle;
+        private OpenGLHandle screenBufferHandle;
         private Vector2 lastFrameSize;
 
         /// <summary>
@@ -577,7 +577,7 @@ namespace Robust.Client.Graphics.Clyde
 
                 _lightingReady = false;
 
-                if (DebugLayers == ClydeDebugLayers.Fov)
+                if (DebugLayers == DebugLayers.Fov)
                 {
                     // I'm refactoring this code and I found this comment:
                     // NOTE
@@ -591,7 +591,7 @@ namespace Robust.Client.Graphics.Clyde
                     _renderHandle.DrawingHandleScreen.DrawTextureRect(FovTexture, pos);
                 }
 
-                if (DebugLayers == ClydeDebugLayers.Light)
+                if (DebugLayers == DebugLayers.Light)
                 {
                     _renderHandle.UseShader(null);
                     _renderHandle.DrawingHandleScreen.SetTransform(Matrix3x2.Identity);

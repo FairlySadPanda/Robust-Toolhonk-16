@@ -38,7 +38,7 @@ internal interface ILoadingScreenManager
 internal sealed partial class LoadingScreenManager : ILoadingScreenManager
 {
     [Dependency] private IResourceCache _resourceCache = default!;
-    [Dependency] private IClydeInternal _clyde = default!;
+    [Dependency] private IWindowManagerInternal _window = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _logManager = default!;
 
@@ -89,7 +89,7 @@ internal sealed partial class LoadingScreenManager : ILoadingScreenManager
         if (_finished)
             return;
 
-        _clyde.VsyncEnabled = false;
+        _window.VsyncEnabled = false;
 
         _numberOfLoadingSections = sections;
 
@@ -118,19 +118,19 @@ internal sealed partial class LoadingScreenManager : ILoadingScreenManager
 
         _currentSectionName = sectionName;
 
-        if (_clyde.IsInitialized)
+        if (_window.IsInitialized)
         {
-            _clyde.MainWindow.SetWindowProgress(
+            _window.MainWindow.SetWindowProgress(
                 WindowProgressState.Normal,
                 _currentSection / (float)_numberOfLoadingSections);
         }
 
         if (!dontRender)
         {
-            // This ensures that if the screen was resized or something the new size is properly updated to clyde.
-            _clyde.ProcessInput(new FrameEventArgs((float)_sw.Elapsed.TotalSeconds));
+            // This ensures that if the screen was resized or something the new size is properly updated.
+            _window.ProcessInput(new FrameEventArgs((float)_sw.Elapsed.TotalSeconds));
             _sw.Restart();
-            _clyde.Render();
+            _window.Render();
         }
         else
         {
@@ -183,7 +183,7 @@ internal sealed partial class LoadingScreenManager : ILoadingScreenManager
         if (_currentSection != _numberOfLoadingSections)
             _sawmill.Error($"The number of seen loading sections isn't equal to the total number of loading sections! Seen: {_currentSection}, Total: {_numberOfLoadingSections}");
 
-        _clyde.MainWindow.SetWindowProgress(WindowProgressState.None, 1);
+        _window.MainWindow.SetWindowProgress(WindowProgressState.None, 1);
 
         _finished = true;
     }
@@ -198,7 +198,7 @@ internal sealed partial class LoadingScreenManager : ILoadingScreenManager
         if (_finished)
             return;
 
-        var scale = UserInterfaceManager.CalculateUIScale(_clyde.MainWindow.ContentScale.X, _cfg);
+        var scale = UserInterfaceManager.CalculateUIScale(_window.MainWindow.ContentScale.X, _cfg);
 
         // Start at the center!
         var location = screenSize / 2;

@@ -81,7 +81,7 @@ namespace Robust.Client.Graphics
     }
 
     [NotContentImplementable]
-    internal interface IClydeWindowInternal : IRobustWindow
+    internal interface IWindowInternal : IRobustWindow
     {
         nint? WindowsHWnd { get; }
     }

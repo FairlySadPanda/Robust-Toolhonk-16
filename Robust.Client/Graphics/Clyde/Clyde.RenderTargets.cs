@@ -4,10 +4,8 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using OpenToolkit.Graphics.OpenGL4;
 using Robust.Shared.Graphics;
-using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Utility;
-using SixLabors.ImageSharp.PixelFormats;
 
 // ReSharper disable once IdentifierTypo
 using RTCF = Robust.Client.Graphics.RenderTargetColorFormat;
@@ -19,11 +17,20 @@ namespace Robust.Client.Graphics.Clyde
 {
     internal partial class Clyde
     {
-        private readonly Dictionary<ClydeHandle, LoadedRenderTarget> _renderTargets =
+        private readonly Dictionary<Handle, LoadedRenderTarget> _renderTargets =
             new();
 
-        private readonly ConcurrentQueue<ClydeHandle> _renderTargetDisposeQueue
-            = new();
+        public Dictionary<Handle, LoadedRenderTarget> GetRenderTargets()
+        {
+            return _renderTargets;
+        }
+
+        private readonly ConcurrentQueue<Handle> _renderTargetDisposeQueue = new();
+
+        public ConcurrentQueue<Handle> GetRenderTargetDisposeQueue()
+        {
+            return _renderTargetDisposeQueue;
+        }
 
         // This is always kept up-to-date, except in CreateRenderTarget (because it restores the old value)
         // It is used for SRGB emulation.
@@ -44,7 +51,7 @@ namespace Robust.Client.Graphics.Clyde
                 name: name);
         }
 
-        IRenderTexture IClyde.CreateRenderTarget(Vector2i size, RenderTargetFormatParameters format,
+        IRenderTexture IWindowManager.CreateRenderTarget(Vector2i size, RenderTargetFormatParameters format,
             TextureSampleParameters? sampleParameters, string? name)
         {
             return CreateRenderTarget(size, format, sampleParameters, name);
@@ -68,7 +75,7 @@ namespace Robust.Client.Graphics.Clyde
             }
 
             // Generate FBO.
-            var fbo = new GLHandle(GL.GenFramebuffer());
+            var fbo = new OpenGLHandle(GL.GenFramebuffer());
 
             // Bind color attachment to FBO.
             GL.BindFramebuffer(FramebufferTarget.Framebuffer, fbo.Handle);
@@ -79,13 +86,13 @@ namespace Robust.Client.Graphics.Clyde
             var (width, height) = size;
 
             ClydeTexture textureObject;
-            GLHandle depthStencilBuffer = default;
+            OpenGLHandle depthStencilBuffer = default;
 
             var estPixSize = 0L;
 
             // Color attachment.
             {
-                var texture = new GLHandle(GL.GenTexture());
+                var texture = new OpenGLHandle(GL.GenTexture());
                 CheckGlError();
 
                 GL.BindTexture(TextureTarget.Texture2D, texture.Handle);
@@ -169,7 +176,7 @@ namespace Robust.Client.Graphics.Clyde
             // Depth/stencil buffers.
             if (format.HasDepthStencil)
             {
-                depthStencilBuffer = new GLHandle(GL.GenRenderbuffer());
+                depthStencilBuffer = new OpenGLHandle(GL.GenRenderbuffer());
                 GL.BindRenderbuffer(RenderbufferTarget.Renderbuffer, depthStencilBuffer.Handle);
                 CheckGlError();
 
@@ -230,7 +237,7 @@ namespace Robust.Client.Graphics.Clyde
             return renderTarget;
         }
 
-        private void DeleteRenderTexture(ClydeHandle handle)
+        public void DeleteRenderTexture(Handle handle)
         {
             if (!_renderTargets.TryGetValue(handle, out var renderTarget))
             {
@@ -314,133 +321,11 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        internal sealed class LoadedRenderTarget
-        {
-            public bool IsWindow;
-            public WindowId WindowId;
-            public string? Name;
-
-            public Vector2i Size;
-            public bool IsSrgb;
-
-            public bool FlipY;
-
-            public RTCF ColorFormat;
-
-            // Remaining properties only apply if the render target is NOT a window.
-            // Handle to the framebuffer object.
-            public GLHandle FramebufferHandle;
-
-            // Handle to the loaded clyde texture managing the color attachment.
-            public ClydeHandle TextureHandle;
-
-            // Renderbuffer handle
-            public GLHandle DepthStencilHandle;
-            public long MemoryPressure;
-
-            public TextureSampleParameters? SampleParameters;
-
-            public required WeakReference<RenderTargetBase> Instance;
-        }
-
-        internal abstract class RenderTargetBase : IRenderTarget
-        {
-            protected readonly Clyde Clyde;
-            private bool _disposed;
-
-            public bool MakeGLFence;
-            public nint LastGLSync;
-
-            protected RenderTargetBase(Clyde clyde, ClydeHandle handle)
-            {
-                Clyde = clyde;
-                Handle = handle;
-            }
-
-            public abstract Vector2i Size { get; }
-
-            public void CopyPixelsToMemory<T>(CopyPixelsDelegate<T> callback, UIBox2i? subRegion = null) where T : unmanaged, IPixel<T>
-            {
-                Clyde.CopyRenderTargetPixels(Handle, subRegion, callback);
-            }
-
-            public ClydeHandle Handle { get; }
-
-            protected virtual void Dispose(bool disposing)
-            {
-            }
-
-            public void Dispose()
-            {
-                if (_disposed)
-                {
-                    return;
-                }
-
-                _disposed = true;
-                Dispose(true);
-                GC.SuppressFinalize(this);
-            }
-
-            public void DisposeDeferred()
-            {
-                if (_disposed)
-                {
-                    return;
-                }
-
-                _disposed = true;
-                DisposeDeferredImpl();
-                GC.SuppressFinalize(this);
-            }
-
-            protected virtual void DisposeDeferredImpl()
-            {
-
-            }
-
-            ~RenderTargetBase()
-            {
-                Dispose(false);
-            }
-        }
-
-        internal sealed class RenderTexture : RenderTargetBase, IRenderTexture
-        {
-            public RenderTexture(Vector2i size, ClydeTexture texture, Clyde clyde, ClydeHandle handle)
-                : base(clyde, handle)
-            {
-                Size = size;
-                Texture = texture;
-            }
-
-            public override Vector2i Size { get; }
-            public ClydeTexture Texture { get; }
-            Texture IRenderTexture.Texture => Texture;
-
-            protected override void Dispose(bool disposing)
-            {
-                if (Clyde.IsMainThread())
-                {
-                    Clyde.DeleteRenderTexture(Handle);
-                }
-                else
-                {
-                    DisposeDeferredImpl();
-                }
-            }
-
-            protected override void DisposeDeferredImpl()
-            {
-                Clyde._renderTargetDisposeQueue.Enqueue(Handle);
-            }
-        }
-
         private sealed class RenderWindow : RenderTargetBase
         {
-            public override Vector2i Size => Clyde._renderTargets[Handle].Size;
+            public override Vector2i Size => Window.GetRenderTargets()[Handle].Size;
 
-            public RenderWindow(Clyde clyde, ClydeHandle handle) : base(clyde, handle)
+            public RenderWindow(Clyde clyde, Handle handle) : base(clyde, handle)
             {
             }
         }

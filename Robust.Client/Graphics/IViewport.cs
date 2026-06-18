@@ -12,7 +12,7 @@ namespace Robust.Client.Graphics
     ///     complete with lighting, FOV and grid rendering.
     /// </summary>
     [NotContentImplementable]
-    public interface IClydeViewport : IDisposable
+    public interface IViewport : IDisposable
     {
         /// <summary>
         /// A unique ID for this viewport. No other viewport with this ID can ever exist in the app lifetime.
@@ -110,16 +110,16 @@ namespace Robust.Client.Graphics
     public struct ClearCachedViewportResourcesEvent
     {
         /// <summary>
-        /// The <see cref="IClydeViewport.Id"/> of the viewport.
+        /// The <see cref="IViewport.Id"/> of the viewport.
         /// </summary>
         public readonly long ViewportId;
 
         /// <summary>
         /// The viewport itself. This is not available if the viewport was disposed.
         /// </summary>
-        public readonly IClydeViewport? Viewport;
+        public readonly IViewport? Viewport;
 
-        internal ClearCachedViewportResourcesEvent(long viewportId, IClydeViewport? viewport)
+        internal ClearCachedViewportResourcesEvent(long viewportId, IViewport? viewport)
         {
             ViewportId = viewportId;
             Viewport = viewport;

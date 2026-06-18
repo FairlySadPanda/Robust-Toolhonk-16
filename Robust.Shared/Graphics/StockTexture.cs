@@ -1,6 +1,6 @@
 namespace Robust.Shared.Graphics
 {
-    public enum ClydeStockTexture : byte
+    public enum StockTexture : byte
     {
         White,
         Black,

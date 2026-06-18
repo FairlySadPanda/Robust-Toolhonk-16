@@ -40,17 +40,17 @@ namespace Robust.Client.Graphics.Clyde
         // Various shaders used in the light rendering process.
         // We keep ClydeHandles into the _loadedShaders dict so they can be reloaded.
         // They're all .swsl now.
-        private ClydeHandle _lightSoftShaderHandle;
-        private ClydeHandle _lightHardShaderHandle;
-        private ClydeHandle _fovShaderHandle;
-        private ClydeHandle _fovLightShaderHandle;
-        private ClydeHandle _wallBleedBlurShaderHandle;
-        private ClydeHandle _lightBlurShaderHandle;
-        private ClydeHandle _mergeWallLayerShaderHandle;
+        private Handle _lightSoftShaderHandle;
+        private Handle _lightHardShaderHandle;
+        private Handle _fovShaderHandle;
+        private Handle _fovLightShaderHandle;
+        private Handle _wallBleedBlurShaderHandle;
+        private Handle _lightBlurShaderHandle;
+        private Handle _mergeWallLayerShaderHandle;
 
         // Sampler used to sample the FovTexture with linear filtering, used in the lighting FOV pass
         // (it uses VSM unlike final FOV).
-        private GLHandle _fovFilterSampler;
+        private OpenGLHandle _fovFilterSampler;
 
         // Shader program used to calculate depth for shadows/FOV.
         // Sadly not .swsl since it has a different vertex format and such.
@@ -65,7 +65,7 @@ namespace Robust.Client.Graphics.Clyde
         private GLBuffer _occlusionVbo = default!;
         private GLBuffer _occlusionVIVbo = default!;
         private GLBuffer _occlusionEbo = default!;
-        private GLHandle _occlusionVao;
+        private OpenGLHandle _occlusionVao;
 
 
         // Occlusion mask geometry that represents the area with occluders.
@@ -77,7 +77,7 @@ namespace Robust.Client.Graphics.Clyde
         // Actual GL objects used for rendering.
         private GLBuffer _occlusionMaskVbo = default!;
         private GLBuffer _occlusionMaskEbo = default!;
-        private GLHandle _occlusionMaskVao;
+        private OpenGLHandle _occlusionMaskVao;
 
         // For depth calculation for FOV.
         private RenderTexture _fovRenderTarget = default!;
@@ -89,8 +89,8 @@ namespace Robust.Client.Graphics.Clyde
         private bool _shadowRenderTargetCanInitializeSafely = false;
 
         // Proxies to textures of the above render targets.
-        private ClydeTexture FovTexture => _fovRenderTarget.Texture;
-        private ClydeTexture ShadowTexture => _shadowRenderTarget.Texture;
+        private OwnedTexture FovTexture => _fovRenderTarget.Texture;
+        private OwnedTexture ShadowTexture => _shadowRenderTarget.Texture;
 
         private (PointLightComponent light, Vector2 pos, float distanceSquared, Angle rot)[] _lightsToRenderList = default!;
 
@@ -109,7 +109,7 @@ namespace Robust.Client.Graphics.Clyde
             {
                 // Occlusion VAO.
                 // Only handles positions, no other vertex data necessary.
-                _occlusionVao = new GLHandle(GenVertexArray());
+                _occlusionVao = new OpenGLHandle(GenVertexArray());
                 BindVertexArray(_occlusionVao.Handle);
                 CheckGlError();
 
@@ -140,7 +140,7 @@ namespace Robust.Client.Graphics.Clyde
                 // Occlusion mask VAO.
                 // Only handles positions, no other vertex data necessary.
 
-                _occlusionMaskVao = new GLHandle(GenVertexArray());
+                _occlusionMaskVao = new OpenGLHandle(GenVertexArray());
                 BindVertexArray(_occlusionMaskVao.Handle);
                 CheckGlError();
 
@@ -166,7 +166,7 @@ namespace Robust.Client.Graphics.Clyde
 
             if (_hasGLSamplerObjects)
             {
-                _fovFilterSampler = new GLHandle(GL.GenSampler());
+                _fovFilterSampler = new OpenGLHandle(GL.GenSampler());
                 GL.SamplerParameter(_fovFilterSampler.Handle, SamplerParameterName.TextureMagFilter, (int)All.Linear);
                 GL.SamplerParameter(_fovFilterSampler.Handle, SamplerParameterName.TextureMinFilter, (int)All.Linear);
                 GL.SamplerParameter(_fovFilterSampler.Handle, SamplerParameterName.TextureWrapS, (int)All.Repeat);
@@ -195,7 +195,7 @@ namespace Robust.Client.Graphics.Clyde
             var debugShader = _resourceCache.GetResource<ShaderSourceResource>("/Shaders/Internal/depth-debug.swsl");
             _fovDebugShaderInstance = (ClydeShaderInstance)InstanceShader(debugShader);
 
-            ClydeHandle LoadShaderHandle(string path)
+            Handle LoadShaderHandle(string path)
             {
                 if (_resourceCache.TryGetResource(path, out ShaderSourceResource? resource))
                 {
@@ -684,7 +684,7 @@ namespace Robust.Client.Graphics.Clyde
         }
 
         /// <inheritdoc/>
-        public void BlurRenderTarget(IClydeViewport viewport, IRenderTarget target, IRenderTarget blurBuffer, IEye eye, float multiplier)
+        public void BlurRenderTarget(IViewport viewport, IRenderTarget target, IRenderTarget blurBuffer, IEye eye, float multiplier)
         {
             if (target is not RenderTexture rTexture || blurBuffer is not RenderTexture blurTexture)
                 return;

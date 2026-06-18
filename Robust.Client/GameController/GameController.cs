@@ -76,7 +76,7 @@ namespace Robust.Client
         [Dependency] private ITaskManager _taskManager = default!;
         [Dependency] private IClientViewVariablesManagerInternal _viewVariablesManager = default!;
         [Dependency] private IDiscordRichPresence _discord = default!;
-        [Dependency] private IClydeInternal _clyde = default!;
+        [Dependency] private IWindowManagerInternal _clyde = default!;
         [Dependency] private IAudioInternal _audio = default!;
         [Dependency] private IFontManagerInternal _fontManager = default!;
         [Dependency] private IModLoaderInternal _modLoader = default!;

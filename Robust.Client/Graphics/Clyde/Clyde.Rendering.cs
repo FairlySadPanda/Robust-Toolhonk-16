@@ -76,7 +76,7 @@ namespace Robust.Client.Graphics.Clyde
 
         // private LoadedTexture? _batchLoadedTexture;
         // Contains the shader instance that's currently being used by the (queue) stage for new commands.
-        private ClydeHandle _queuedShader => _queuedShaderInstance.Handle;
+        private Handle _queuedShader => _queuedShaderInstance.Handle;
 
         private ClydeShaderInstance _queuedShaderInstance = default!;
 
@@ -340,7 +340,7 @@ namespace Robust.Client.Graphics.Clyde
             DrawQuadWithVao(QuadVAO, a, b, modelMatrix, program);
         }
 
-        private void DrawQuadWithVao(GLHandle vao, Vector2 a, Vector2 b, in Matrix3x2 modelMatrix,
+        private void DrawQuadWithVao(OpenGLHandle vao, Vector2 a, Vector2 b, in Matrix3x2 modelMatrix,
             GLShaderProgram program)
         {
             BindVertexArray(vao.Handle);
@@ -459,7 +459,7 @@ namespace Robust.Client.Graphics.Clyde
             return Color.FromSrgb(color);
         }
 
-        private (GLShaderProgram, LoadedShaderInstance) ActivateShaderInstance(ClydeHandle handle)
+        private (GLShaderProgram, LoadedShaderInstance) ActivateShaderInstance(Handle handle)
         {
             var instance = _shaderInstances[handle];
             var shader = _loadedShaders[instance.ShaderHandle];
@@ -605,7 +605,7 @@ namespace Robust.Client.Graphics.Clyde
         /// <param name="tr">Top right vertex of the quad in object space.</param>
         /// <param name="modulate">A color to multiply the texture by when shading. Non-linear.</param>
         /// <param name="texCoords">The four corners of the texture coordinates, matching the four vertices.</param>
-        private void DrawTexture(ClydeHandle texture, Vector2 bl, Vector2 br, Vector2 tl, Vector2 tr, in Color modulate,
+        private void DrawTexture(Handle texture, Vector2 bl, Vector2 br, Vector2 tl, Vector2 tr, in Color modulate,
             in Box2 texCoords)
         {
             EnsureBatchSpaceAvailable(4, GetQuadBatchIndexCount());
@@ -627,10 +627,10 @@ namespace Robust.Client.Graphics.Clyde
             BatchVertexIndex += 4;
             QuadBatchIndexWrite(BatchIndexData, ref BatchIndexIndex, (ushort) vIdx);
 
-            _debugStats.LastClydeDrawCalls += 1;
+            _debugStats.LastDrawCalls += 1;
         }
 
-        private void DrawPrimitives(DrawPrimitiveTopology primitiveTopology, ClydeHandle textureId,
+        private void DrawPrimitives(DrawPrimitiveTopology primitiveTopology, Handle textureId,
             ReadOnlySpan<ushort> indices, ReadOnlySpan<Vertex2D> vertices)
         {
             FinishBatch();
@@ -668,11 +668,11 @@ namespace Robust.Client.Graphics.Clyde
             command.DrawBatch.ModelMatrix = _currentMatrixModel;
 
             _debugStats.LastBatches += 1;
-            _debugStats.LastClydeDrawCalls += 1;
+            _debugStats.LastDrawCalls += 1;
             BatchIndexIndex += indices.Length;
         }
 
-        private void DrawPrimitives(DrawPrimitiveTopology primitiveTopology, ClydeHandle textureId,
+        private void DrawPrimitives(DrawPrimitiveTopology primitiveTopology, Handle textureId,
             in ReadOnlySpan<Vertex2D> vertices)
         {
             FinishBatch();
@@ -694,7 +694,7 @@ namespace Robust.Client.Graphics.Clyde
             command.DrawBatch.ModelMatrix = _currentMatrixModel;
 
             _debugStats.LastBatches += 1;
-            _debugStats.LastClydeDrawCalls += 1;
+            _debugStats.LastDrawCalls += 1;
             BatchVertexIndex += vertices.Length;
         }
 
@@ -727,7 +727,7 @@ namespace Robust.Client.Graphics.Clyde
             BatchVertexData[vIdx + 1] = new Vertex2D(b, Vector2.Zero, color);
             BatchVertexIndex += 2;
 
-            _debugStats.LastClydeDrawCalls += 1;
+            _debugStats.LastDrawCalls += 1;
         }
 
         private void EnsureBatchSpaceAvailable(int vtx, int idx)
@@ -778,7 +778,7 @@ namespace Robust.Client.Graphics.Clyde
             command.Viewport.Viewport = viewport;
         }
 
-        private void DrawRenderTarget(ClydeHandle handle)
+        private void DrawRenderTarget(Handle handle)
         {
             BreakBatch();
 
@@ -793,8 +793,8 @@ namespace Robust.Client.Graphics.Clyde
         ///     Ensures that batching metadata matches the current batch.
         ///     If not, the current batch is finished and a new one is started.
         /// </summary>
-        private void EnsureBatchState(ClydeHandle textureId, bool indexed,
-            BatchPrimitiveType primitiveType, ClydeHandle shaderInstance)
+        private void EnsureBatchState(Handle textureId, bool indexed,
+            BatchPrimitiveType primitiveType, Handle shaderInstance)
         {
             if (_batchMetaData.HasValue)
             {
@@ -1011,8 +1011,8 @@ namespace Robust.Client.Graphics.Clyde
 
         private struct RenderCommandDrawBatch
         {
-            public ClydeHandle TextureId;
-            public ClydeHandle ShaderInstance;
+            public Handle TextureId;
+            public Handle ShaderInstance;
 
             public int StartIndex;
             public int Count;
@@ -1037,7 +1037,7 @@ namespace Robust.Client.Graphics.Clyde
 
         private struct RenderCommandRenderTarget
         {
-            public ClydeHandle RenderTarget;
+            public Handle RenderTarget;
         }
 
         private struct RenderCommandViewport
@@ -1085,14 +1085,14 @@ namespace Robust.Client.Graphics.Clyde
 
         private readonly struct BatchMetaData
         {
-            public readonly ClydeHandle TextureId;
+            public readonly Handle TextureId;
             public readonly bool Indexed;
             public readonly BatchPrimitiveType PrimitiveType;
             public readonly int StartIndex;
-            public readonly ClydeHandle ShaderInstance;
+            public readonly Handle ShaderInstance;
 
-            public BatchMetaData(ClydeHandle textureId, bool indexed, BatchPrimitiveType primitiveType,
-                int startIndex, ClydeHandle shaderInstance)
+            public BatchMetaData(Handle textureId, bool indexed, BatchPrimitiveType primitiveType,
+                int startIndex, Handle shaderInstance)
             {
                 TextureId = textureId;
                 Indexed = indexed;

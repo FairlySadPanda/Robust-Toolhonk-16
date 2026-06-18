@@ -45,7 +45,7 @@ namespace Robust.Client.ResourceManagement
 
             LoadTextureParameters(dependencies.Resolve<IResourceManager>(), data);
             LoadPreTextureData(dependencies.Resolve<IResourceManager>(), data);
-            LoadTexture(dependencies.Resolve<IClyde>(), data);
+            LoadTexture(dependencies.Resolve<IWindowManager>(), data);
             LoadFinish(dependencies.Resolve<IResourceCache>(), data);
         }
 
@@ -71,7 +71,7 @@ namespace Robust.Client.ResourceManagement
             data.LoadParameters = TryLoadTextureParameters(cache, data.Path) ?? TextureLoadParameters.Default;
         }
 
-        internal static void LoadTexture(IClyde clyde, LoadStepData data)
+        internal static void LoadTexture(IWindowManager clyde, LoadStepData data)
         {
             data.Texture = clyde.LoadTextureFromImage(data.Image, data.Path.ToString(), data.LoadParameters);
         }
@@ -133,7 +133,7 @@ namespace Robust.Client.ResourceManagement
             {
                 // Dimensions do not match, make new texture.
                 _texture.Dispose();
-                LoadTexture(dependencies.Resolve<IClyde>(), data);
+                LoadTexture(dependencies.Resolve<IWindowManager>(), data);
                 _texture = data.Texture;
             }
 

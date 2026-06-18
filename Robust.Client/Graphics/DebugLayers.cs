@@ -1,6 +1,6 @@
 namespace Robust.Client.Graphics
 {
-    internal enum ClydeDebugLayers : byte
+    internal enum DebugLayers : byte
     {
         None,
         Fov,

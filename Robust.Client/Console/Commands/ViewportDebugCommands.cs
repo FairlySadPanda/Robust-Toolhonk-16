@@ -9,7 +9,7 @@ namespace Robust.Client.Console.Commands;
 
 internal sealed partial class ViewportClearAllCachedCommand : IConsoleCommand
 {
-    [Dependency] private IClydeInternal _clyde = default!;
+    [Dependency] private IWindowManagerInternal _clyde = default!;
 
     public string Command => "vp_clear_all_cached";
     public string Description => "Fires IClydeViewport.ClearCachedResources on all viewports";
@@ -23,7 +23,7 @@ internal sealed partial class ViewportClearAllCachedCommand : IConsoleCommand
 
 internal sealed partial class ViewportTestFinalizeCommand : IConsoleCommand
 {
-    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IWindowManager _clyde = default!;
     [Dependency] private IEyeManager _eyeManager = default!;
 
     public string Command => "vp_test_finalize";

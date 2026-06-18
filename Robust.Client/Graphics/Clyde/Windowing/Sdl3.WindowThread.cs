@@ -295,18 +295,18 @@ internal partial class Clyde
         {
             public required Image<Rgba32> Bytes;
             public Vector2i Hotspot;
-            public ClydeHandle Cursor;
+            public Handle Cursor;
         }
 
         private sealed class CmdCursorDestroy : CmdBase
         {
-            public ClydeHandle Cursor;
+            public Handle Cursor;
         }
 
         private sealed class CmdWinCursorSet : CmdBase
         {
             public nint Window;
-            public ClydeHandle Cursor;
+            public Handle Cursor;
         }
 
         private sealed class CmdWinWinSetFullscreen : CmdBase

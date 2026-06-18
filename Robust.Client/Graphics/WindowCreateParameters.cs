@@ -9,7 +9,7 @@ namespace Robust.Client.Graphics
         public string Title = "";
         public bool Maximized;
         public bool Visible = true;
-        public IClydeMonitor? Monitor;
+        public IMonitor? Monitor;
         public bool Fullscreen;
 
         /// <summary>

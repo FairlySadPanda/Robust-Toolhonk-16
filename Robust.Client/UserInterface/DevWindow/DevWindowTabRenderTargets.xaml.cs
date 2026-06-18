@@ -19,7 +19,7 @@ namespace Robust.Client.UserInterface;
 [GenerateTypedNameReferences]
 internal sealed partial class DevWindowTabRenderTargets : Control
 {
-    [Dependency] private IClydeInternal _clyde = default!;
+    [Dependency] private IWindowManagerInternal _clyde = default!;
     [Dependency] private ILocalizationManager _loc = default!;
 
     private readonly Control[] _gridHeader;

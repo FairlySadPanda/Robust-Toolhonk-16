@@ -69,13 +69,13 @@ public abstract class Texture : IRsiStateLike
     public abstract Color GetPixel(int x, int y);
 
     public static Texture Transparent =>
-                IoCManager.Resolve<IClydeInternal>().GetStockTexture(ClydeStockTexture.Transparent);
+                IoCManager.Resolve<IWindowManagerInternal>().GetStockTexture(StockTexture.Transparent);
 
     public static Texture White =>
-        IoCManager.Resolve<IClydeInternal>().GetStockTexture(ClydeStockTexture.White);
+        IoCManager.Resolve<IWindowManagerInternal>().GetStockTexture(StockTexture.White);
 
     public static Texture Black =>
-        IoCManager.Resolve<IClydeInternal>().GetStockTexture(ClydeStockTexture.Black);
+        IoCManager.Resolve<IWindowManagerInternal>().GetStockTexture(StockTexture.Black);
 
     /// <summary>
     ///     Loads a new texture an existing image.
@@ -90,7 +90,7 @@ public abstract class Texture : IRsiStateLike
     public static Texture LoadFromImage<T>(Image<T> image, string? name = null,
         TextureLoadParameters? loadParameters = null) where T : unmanaged, IPixel<T>
     {
-        var manager = IoCManager.Resolve<IClyde>();
+        var manager = IoCManager.Resolve<IWindowManager>();
         return manager.LoadTextureFromImage(image, name, loadParameters);
     }
 
@@ -106,7 +106,7 @@ public abstract class Texture : IRsiStateLike
     public static Texture LoadFromPNGStream(Stream stream, string? name = null,
         TextureLoadParameters? loadParameters = null)
     {
-        var manager = IoCManager.Resolve<IClyde>();
+        var manager = IoCManager.Resolve<IWindowManager>();
         return manager.LoadTextureFromPNGStream(stream, name, loadParameters);
     }
 }

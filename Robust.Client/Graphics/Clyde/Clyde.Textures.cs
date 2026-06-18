@@ -29,9 +29,9 @@ namespace Robust.Client.Graphics.Clyde
         private ClydeTexture _stockTextureBlack = default!;
         private ClydeTexture _stockTextureTransparent = default!;
 
-        private readonly Dictionary<ClydeHandle, LoadedTexture> _loadedTextures = new();
+        private readonly Dictionary<Handle, LoadedTexture> _loadedTextures = new();
 
-        private readonly ConcurrentQueue<ClydeHandle> _textureDisposeQueue = new();
+        private readonly ConcurrentQueue<Handle> _textureDisposeQueue = new();
 
         public OwnedTexture LoadTextureFromPNGStream(Stream stream, string? name = null,
             TextureLoadParameters? loadParams = null)
@@ -145,7 +145,7 @@ namespace Robust.Client.Graphics.Clyde
             string? name = null)
             where T : unmanaged, IPixel<T>
         {
-            var texture = new GLHandle((uint) GL.GenTexture());
+            var texture = new OpenGLHandle((uint) GL.GenTexture());
             CheckGlError();
             GL.BindTexture(TextureTarget.Texture2D, texture.Handle);
             CheckGlError();
@@ -281,7 +281,7 @@ namespace Robust.Client.Graphics.Clyde
         }
 
         private ClydeTexture GenTexture(
-            GLHandle glHandle,
+            OpenGLHandle glHandle,
             Vector2i size,
             bool srgb,
             string? name,
@@ -306,7 +306,7 @@ namespace Robust.Client.Graphics.Clyde
                 Name = name,
                 MemoryPressure = memoryPressure,
                 TexturePixelType = pixType,
-                TextureInstance = new WeakReference<ClydeTexture>(instance)
+                TextureInstance = new WeakReference<OwnedTexture>(instance)
             };
 
             _loadedTextures.Add(id, loaded);
@@ -315,7 +315,7 @@ namespace Robust.Client.Graphics.Clyde
             return instance;
         }
 
-        private void DeleteTexture(ClydeHandle textureHandle)
+        private void DeleteTexture(Handle textureHandle)
         {
             if (!_loadedTextures.TryGetValue(textureHandle, out var loadedTexture))
             {
@@ -571,28 +571,6 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        internal sealed class LoadedTexture
-        {
-            public GLHandle OpenGLObject;
-            public int Width;
-            public int Height;
-            public bool IsSrgb;
-            public string? Name;
-            public long MemoryPressure;
-            public TexturePixelType TexturePixelType;
-
-            public Vector2i Size => (Width, Height);
-            public required WeakReference<ClydeTexture> TextureInstance;
-        }
-
-        internal enum TexturePixelType : byte
-        {
-            RenderTarget = 0,
-            Rgba32,
-            A8,
-            L8,
-        }
-
         private void FlushTextureDispose()
         {
             while (_textureDisposeQueue.TryDequeue(out var handle))
@@ -604,9 +582,6 @@ namespace Robust.Client.Graphics.Clyde
         internal sealed class ClydeTexture : OwnedTexture
         {
             private readonly Clyde _clyde;
-            public readonly bool IsSrgb;
-
-            internal ClydeHandle TextureId { get; }
 
             public override void SetSubImage<T>(Vector2i topLeft, Image<T> sourceImage, in UIBox2i sourceRegion)
             {
@@ -632,7 +607,7 @@ namespace Robust.Client.Graphics.Clyde
                 }
             }
 
-            internal ClydeTexture(ClydeHandle id, Vector2i size, bool srgb, Clyde clyde) : base(size)
+            internal ClydeTexture(Handle id, Vector2i size, bool srgb, Clyde clyde) : base(size)
             {
                 TextureId = id;
                 IsSrgb = srgb;
@@ -676,18 +651,18 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        public Texture GetStockTexture(ClydeStockTexture stockTexture)
+        public Texture GetStockTexture(StockTexture stockTexture)
         {
             return stockTexture switch
             {
-                ClydeStockTexture.White => _stockTextureWhite,
-                ClydeStockTexture.Transparent => _stockTextureTransparent,
-                ClydeStockTexture.Black => _stockTextureBlack,
+                StockTexture.White => _stockTextureWhite,
+                StockTexture.Transparent => _stockTextureTransparent,
+                StockTexture.Black => _stockTextureBlack,
                 _ => throw new ArgumentException(nameof(stockTexture))
             };
         }
 
-        public IEnumerable<(ClydeTexture, LoadedTexture)> GetLoadedTextures()
+        public IEnumerable<(OwnedTexture, LoadedTexture)> GetLoadedTextures()
         {
             foreach (var loaded in _loadedTextures.Values)
             {

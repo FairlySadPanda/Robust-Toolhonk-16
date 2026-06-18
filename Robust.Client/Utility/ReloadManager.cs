@@ -16,7 +16,7 @@ namespace Robust.Client.Utility;
 
 internal sealed partial class ReloadManager : IReloadManager
 {
-    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IWindowManager _clyde = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _logMan = default!;
     [Dependency] private IResourceManagerInternal _res = default!;

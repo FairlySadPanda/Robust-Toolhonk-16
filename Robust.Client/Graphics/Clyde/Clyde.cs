@@ -32,7 +32,7 @@ namespace Robust.Client.Graphics.Clyde
     /// <summary>
     ///     Responsible for most things rendering on OpenGL mode.
     /// </summary>
-    internal sealed partial class Clyde : IClydeInternal, IPostInjectInit, IEntityEventSubscriber
+    internal sealed partial class Clyde : IWindowManagerInternal, IPostInjectInit, IEntityEventSubscriber
     {
         [Dependency] private IClydeTileDefinitionManager _tileDefinitionManager = default!;
         [Dependency] private ILightManager _lightManager = default!;
@@ -59,11 +59,11 @@ namespace Robust.Client.Graphics.Clyde
 
         private GLBuffer BatchVBO = default!;
         private GLBuffer BatchEBO = default!;
-        private GLHandle BatchVAO;
+        private OpenGLHandle BatchVAO;
 
         // VBO to draw a single quad.
         private GLBuffer QuadVBO = default!;
-        private GLHandle QuadVAO;
+        private OpenGLHandle QuadVAO;
 
         // VBO to blit to the window
         // VAO is per-window and not stored (not necessary!)
@@ -223,8 +223,8 @@ namespace Robust.Client.Graphics.Clyde
             InitLighting();
         }
 
-        public IClydeDebugInfo DebugInfo { get; private set; } = default!;
-        public IClydeDebugStats DebugStats => _debugStats;
+        public IDebugInfo DebugInfo { get; private set; } = default!;
+        public IDebugStats DebugStats => _debugStats;
 
         public void PostInject()
         {
@@ -419,7 +419,7 @@ namespace Robust.Client.Graphics.Clyde
                 BatchVBO = new GLBuffer(this, BufferTarget.ArrayBuffer, BufferUsageHint.DynamicDraw,
                     sizeof(Vertex2D) * BatchVertexData.Length, nameof(BatchVBO));
 
-                BatchVAO = new GLHandle(GenVertexArray());
+                BatchVAO = new OpenGLHandle(GenVertexArray());
                 BindVertexArray(BatchVAO.Handle);
                 ObjectLabelMaybe(ObjectLabelIdentifier.VertexArray, BatchVAO, nameof(BatchVAO));
                 SetupVAOLayout();
@@ -433,16 +433,16 @@ namespace Robust.Client.Graphics.Clyde
             ProjViewUBO = new GLUniformBuffer<ProjViewMatrices>(this, BindingIndexProjView, nameof(ProjViewUBO));
             UniformConstantsUBO = new GLUniformBuffer<UniformConstants>(this, BindingIndexUniformConstants, nameof(UniformConstantsUBO));
 
-            screenBufferHandle = new GLHandle(GL.GenTexture());
+            screenBufferHandle = new OpenGLHandle(GL.GenTexture());
             GL.BindTexture(TextureTarget.Texture2D, screenBufferHandle.Handle);
             ApplySampleParameters(new TextureSampleParameters() { Filter = false, WrapMode = TextureWrapMode.MirroredRepeat});
             // TODO: This is atrocious and broken and awful why did I merge this
             ScreenBufferTexture = GenTexture(screenBufferHandle, (1920, 1080), true, null, TexturePixelType.Rgba32);
         }
 
-        private GLHandle MakeQuadVao()
+        private OpenGLHandle MakeQuadVao()
         {
-            var vao = new GLHandle(GenVertexArray());
+            var vao = new OpenGLHandle(GenVertexArray());
             BindVertexArray(vao.Handle);
             ObjectLabelMaybe(ObjectLabelIdentifier.VertexArray, vao, nameof(QuadVAO));
             GL.BindBuffer(BufferTarget.ArrayBuffer, QuadVBO.ObjectHandle);
@@ -556,7 +556,7 @@ namespace Robust.Client.Graphics.Clyde
         }
 
         [Conditional("DEBUG")]
-        private void ObjectLabelMaybe(ObjectLabelIdentifier identifier, GLHandle name, string? label)
+        private void ObjectLabelMaybe(ObjectLabelIdentifier identifier, OpenGLHandle name, string? label)
         {
             ObjectLabelMaybe(identifier, name.Handle, label);
         }
@@ -606,7 +606,7 @@ namespace Robust.Client.Graphics.Clyde
             ShutdownWindowing();
         }
 
-        private bool IsMainThread()
+        public bool IsMainThread()
         {
             return Thread.CurrentThread == _gameThread;
         }

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Robust.Shared.Maths;
 
 namespace Robust.Client.Graphics
@@ -7,7 +7,7 @@ namespace Robust.Client.Graphics
     ///     Represents a connected monitor on the user's system.
     /// </summary>
     [NotContentImplementable]
-    public interface IClydeMonitor
+    public interface IMonitor
     {
         /// <summary>
         ///     This ID is not consistent between startups of the game.

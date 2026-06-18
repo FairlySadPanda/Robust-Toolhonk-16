@@ -8,11 +8,10 @@ namespace Robust.Client.Graphics
     /// <summary>
     ///     Represents a mutable texture that can be modified and deleted.
     /// </summary>
-    public abstract class OwnedTexture : Texture, IDisposable
+    public abstract class OwnedTexture(Vector2i size) : Texture(size), IDisposable
     {
-        protected OwnedTexture(Vector2i size) : base(size)
-        {
-        }
+        public Handle TextureId { get; protected set; }
+        public bool IsSrgb { get; protected set; }
 
         /// <summary>
         ///     Modifies a sub area of the texture with new data.

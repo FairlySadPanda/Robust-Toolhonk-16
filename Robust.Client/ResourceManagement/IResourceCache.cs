@@ -54,7 +54,7 @@ public interface IResourceCache : IResourceManager
     event Action<RsiLoadedEventArgs> OnRsiLoaded;
 
     [Obsolete("Fetch these through IoC directly instead")]
-    IClyde Clyde { get; }
+    IWindowManager Clyde { get; }
 
     [Obsolete("Fetch these through IoC directly instead")]
     IFontManager FontManager { get; }

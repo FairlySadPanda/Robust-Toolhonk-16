@@ -420,7 +420,7 @@ internal partial class Clyde
             SDL.SDL_SetWindowTitle(cmd.Window, cmd.Title);
         }
 
-        public void WindowSetMonitor(WindowReg window, IClydeMonitor monitor)
+        public void WindowSetMonitor(WindowReg window, IMonitor monitor)
         {
             // API isn't really used and kinda wack, don't feel like figuring it out for SDL3 yet.
             _sawmill.Warning("WindowSetMonitor not implemented on SDL3");

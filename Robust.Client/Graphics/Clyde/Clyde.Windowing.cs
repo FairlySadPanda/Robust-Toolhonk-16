@@ -58,7 +58,7 @@ namespace Robust.Client.Graphics.Clyde
 
         // NOTE: in engine we pretend the framebuffer size is the screen size..
         // For practical reasons like UI rendering.
-        public IClydeWindow MainWindow => _mainWindow?.Handle ??
+        public IRobustWindow MainWindow => _mainWindow?.Handle ??
                                           throw new InvalidOperationException("Windowing is not initialized");
 
         public Vector2i ScreenSize => _mainWindow?.FramebufferSize ??
@@ -67,7 +67,7 @@ namespace Robust.Client.Graphics.Clyde
         public bool IsFocused => _mainWindow?.IsFocused ??
                                  throw new InvalidOperationException("Windowing is not initialized");
 
-        public IEnumerable<IClydeWindow> AllWindows => _windowHandles;
+        public IEnumerable<IRobustWindow> AllWindows => _windowHandles;
 
         public Vector2 DefaultWindowScale => _mainWindow?.WindowScale ??
                                              throw new InvalidOperationException("Windowing is not initialized");
@@ -129,7 +129,7 @@ namespace Robust.Client.Graphics.Clyde
             var prevWidth = width;
             var prevHeight = height;
 
-            IClydeMonitor? monitor = null;
+            IMonitor? monitor = null;
             var fullscreen = false;
 
             if (_windowMode == WindowMode.Fullscreen)
@@ -282,7 +282,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing!.WindowSetTitle(_mainWindow!, title);
         }
 
-        public void SetWindowMonitor(IClydeMonitor monitor)
+        public void SetWindowMonitor(IMonitor monitor)
         {
             DebugTools.AssertNotNull(_windowing);
             DebugTools.AssertNotNull(_mainWindow);
@@ -298,7 +298,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing!.WindowRequestAttention(_mainWindow!);
         }
 
-        public IClydeWindow CreateWindow(WindowCreateParameters parameters)
+        public IRobustWindow CreateWindow(WindowCreateParameters parameters)
         {
             DebugTools.AssertNotNull(_windowing);
             DebugTools.AssertNotNull(_glContext);
@@ -429,7 +429,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing?.ClipboardSetText(_mainWindow!, text);
         }
 
-        public IEnumerable<IClydeMonitor> EnumerateMonitors()
+        public IEnumerable<IMonitor> EnumerateMonitors()
         {
             return _monitorHandles.Values;
         }
@@ -495,7 +495,7 @@ namespace Robust.Client.Graphics.Clyde
             public bool IsMinimized;
             public string Title = "";
             public bool IsVisible;
-            public IClydeWindow? Owner;
+            public IRobustWindow? Owner;
 
             public bool DisposeOnClose;
 
@@ -507,7 +507,7 @@ namespace Robust.Client.Graphics.Clyde
             public Action<WindowResizedEventArgs>? Resized;
         }
 
-        private sealed class WindowHandle : IClydeWindowInternal
+        private sealed class WindowHandle : IWindowInternal
         {
             // So funny story
             // When this class was a record, the C# compiler on .NET 5 stack overflowed
@@ -609,7 +609,7 @@ namespace Robust.Client.Graphics.Clyde
             public nint? WindowsHWnd => _clyde._windowing!.WindowGetWin32Window(Reg);
         }
 
-        private sealed class MonitorHandle : IClydeMonitor
+        private sealed class MonitorHandle : IMonitor
         {
             public MonitorHandle(int id, string name, Vector2i size, int refreshRate, VideoMode[] videoModes)
             {

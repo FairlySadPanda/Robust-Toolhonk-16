@@ -30,14 +30,14 @@ namespace Robust.Client.Graphics.Clyde
         private string _winBlitShaderFrag = default!;
 
         [ViewVariables]
-        private readonly Dictionary<ClydeHandle, LoadedShader> _loadedShaders =
+        private readonly Dictionary<Handle, LoadedShader> _loadedShaders =
             new();
 
         [ViewVariables]
-        private readonly Dictionary<ClydeHandle, LoadedShaderInstance> _shaderInstances =
+        private readonly Dictionary<Handle, LoadedShaderInstance> _shaderInstances =
             new();
 
-        private readonly ConcurrentQueue<ClydeHandle> _deadShaderInstances = new();
+        private readonly ConcurrentQueue<Handle> _deadShaderInstances = new();
 
         private sealed class LoadedShader
         {
@@ -55,7 +55,7 @@ namespace Robust.Client.Graphics.Clyde
         private sealed class LoadedShaderInstance
         {
             [ViewVariables]
-            public ClydeHandle ShaderHandle;
+            public Handle ShaderHandle;
 
             [ViewVariables]
             public bool HasLighting;
@@ -87,7 +87,7 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        public ClydeHandle LoadShader(ParsedShader shader, string? name = null, Dictionary<string,string>? defines = null)
+        public Handle LoadShader(ParsedShader shader, string? name = null, Dictionary<string,string>? defines = null)
         {
             var (vertBody, fragBody) = GetShaderCode(shader);
 
@@ -109,7 +109,7 @@ namespace Robust.Client.Graphics.Clyde
             return handle;
         }
 
-        public void ReloadShader(ClydeHandle handle, ParsedShader newShader)
+        public void ReloadShader(Handle handle, ParsedShader newShader)
         {
             var loaded = _loadedShaders[handle];
 
@@ -403,10 +403,10 @@ namespace Robust.Client.Graphics.Clyde
 
         private sealed class ClydeShaderInstance : ShaderInstance
         {
-            public readonly ClydeHandle Handle;
+            public readonly Handle Handle;
             public readonly Clyde Parent;
 
-            public ClydeShaderInstance(ClydeHandle handle, Clyde parent)
+            public ClydeShaderInstance(Handle handle, Clyde parent)
             {
                 Handle = handle;
                 Parent = parent;

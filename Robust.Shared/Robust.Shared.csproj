@@ -12,6 +12,9 @@
     <PackageReference Include="Microsoft.ILVerification" PrivateAssets="compile" />
     <PackageReference Include="Microsoft.IO.RecyclableMemoryStream" />
     <PackageReference Include="Nett" PrivateAssets="compile" />
+    <PackageReference Include="Silk.NET.Input" />
+    <PackageReference Include="Silk.NET.OpenGL" />
+    <PackageReference Include="Silk.NET.Windowing" />
     <PackageReference Include="System.Management" />
     <PackageReference Include="System.Numerics.Tensors" />
     <PackageReference Include="VorbisPizza" PrivateAssets="compile" />

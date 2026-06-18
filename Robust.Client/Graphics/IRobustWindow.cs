@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Numerics;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -10,7 +10,7 @@ namespace Robust.Client.Graphics
     ///     Represents a single operating system window.
     /// </summary>
     [NotContentImplementable]
-    public interface IClydeWindow : IDisposable
+    public interface IRobustWindow : IDisposable
     {
         bool IsDisposed { get; }
         WindowId Id { get; }
@@ -81,7 +81,7 @@ namespace Robust.Client.Graphics
     }
 
     [NotContentImplementable]
-    internal interface IClydeWindowInternal : IClydeWindow
+    internal interface IWindowInternal : IRobustWindow
     {
         nint? WindowsHWnd { get; }
     }

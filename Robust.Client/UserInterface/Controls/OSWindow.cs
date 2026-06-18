@@ -14,7 +14,7 @@ namespace Robust.Client.UserInterface.Controls
     [Virtual]
     public partial class OSWindow : Control
     {
-        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IWindowManager _clyde = default!;
 
         private string _title = "Window";
         private WindowRoot? _root;
@@ -23,13 +23,13 @@ namespace Robust.Client.UserInterface.Controls
         /// The window instance backing this window instance.
         /// Not guaranteed to be available unless the window is currently open.
         /// </summary>
-        public IClydeWindow? ClydeWindow { get; private set; }
+        public IRobustWindow? ClydeWindow { get; private set; }
 
         /// <summary>
         /// The window that will "own" this window.
         /// Owned windows always appear on top of their owners and have some other misc behavior depending on the OS.
         /// </summary>
-        public IClydeWindow? Owner { get; set; }
+        public IRobustWindow? Owner { get; set; }
 
         /// <summary>
         /// Whether the window is created and currently open.
@@ -99,7 +99,7 @@ namespace Robust.Client.UserInterface.Controls
         /// Create the window if not already created.
         /// This window is not visible by default, call <see cref="Show"/> to display it.
         /// </summary>
-        public IClydeWindow Create()
+        public IRobustWindow Create()
         {
             if (ClydeWindow != null)
                 return ClydeWindow;

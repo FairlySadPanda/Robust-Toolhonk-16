@@ -1,33 +1,41 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.IO;
 using System.Numerics;
 using System.Threading.Tasks;
+
 using Robust.Shared.GameObjects;
 using Robust.Shared.Graphics;
 using Robust.Shared.Maths;
+
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
-using Color = Robust.Shared.Maths.Color;
 
 namespace Robust.Client.Graphics
 {
     public delegate void CopyPixelsDelegate<T>(Image<T> pixels) where T : unmanaged, IPixel<T>;
 
     [NotContentImplementable]
-    public interface IClyde
+    public interface IWindowManager
     {
+        internal static Vector2i ClampSubRegion(Vector2i size, UIBox2i? subRegionSpecified)
+        {
+            return subRegionSpecified == null
+                ? size
+                : UIBox2i.FromDimensions(Vector2i.Zero, size).Intersection(subRegionSpecified.Value)?.Size ?? default;
+        }
+
         internal bool IsInitialized { get; }
 
-        IClydeWindow MainWindow { get; }
+        IRobustWindow MainWindow { get; }
         IRenderTarget MainWindowRenderTarget => MainWindow.RenderTarget;
 
         Vector2i ScreenSize { get; }
 
         bool IsFocused { get; }
 
-        IEnumerable<IClydeWindow> AllWindows { get; }
+        IEnumerable<IRobustWindow> AllWindows { get; }
 
         /// <summary>
         ///     The default scale ratio for window contents, given to us by the OS.
@@ -35,7 +43,7 @@ namespace Robust.Client.Graphics
         Vector2 DefaultWindowScale { get; }
 
         void SetWindowTitle(string title);
-        void SetWindowMonitor(IClydeMonitor monitor);
+        void SetWindowMonitor(IMonitor monitor);
 
         /// <summary>
         ///     This is the magic method to make the game window ping you in the task bar.
@@ -81,7 +89,7 @@ namespace Robust.Client.Graphics
         /// Gets the clear color for the specified map viewport.
         /// </summary>
         [Pure]
-        Color GetClearColor(EntityUid mapUid);
+        Shared.Maths.Color GetClearColor(EntityUid mapUid);
 
         /// <summary>
         /// Applies a blur to the specified render target. Requires a separate buffer with similar properties to draw intermediate steps into.
@@ -91,7 +99,7 @@ namespace Robust.Client.Graphics
         /// <param name="blurBuffer">The separate buffer to draw into.</param>
         /// <param name="eye">The eye being drawn with.</param>
         /// <param name="multiplier">Scale of how much blur to blur by.</param>
-        void BlurRenderTarget(IClydeViewport viewport, IRenderTarget target, IRenderTarget blurBuffer, IEye eye, float multiplier);
+        void BlurRenderTarget(IViewport viewport, IRenderTarget target, IRenderTarget blurBuffer, IEye eye, float multiplier);
 
         IRenderTexture CreateLightRenderTarget(Vector2i size, string? name = null, bool depthStencil = true);
 
@@ -147,15 +155,15 @@ namespace Robust.Client.Graphics
             return tcs.Task;
         }
 
-        IClydeViewport CreateViewport(Vector2i size, string? name = null)
+        IViewport CreateViewport(Vector2i size, string? name = null)
         {
             return CreateViewport(size, default, name);
         }
 
-        IClydeViewport CreateViewport(Vector2i size, TextureSampleParameters? sampleParameters, string? name = null);
+        IViewport CreateViewport(Vector2i size, TextureSampleParameters? sampleParameters, string? name = null);
 
-        IEnumerable<IClydeMonitor> EnumerateMonitors();
+        IEnumerable<IMonitor> EnumerateMonitors();
 
-        IClydeWindow CreateWindow(WindowCreateParameters parameters);
+        IRobustWindow CreateWindow(WindowCreateParameters parameters);
     }
 }

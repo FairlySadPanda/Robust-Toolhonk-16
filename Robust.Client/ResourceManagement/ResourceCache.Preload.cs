@@ -24,8 +24,8 @@ namespace Robust.Client.ResourceManagement
 {
     internal partial class ResourceCache
     {
-        [Dependency] private IClyde _clyde = null!;
-        public IClyde Clyde => _clyde;
+        [Dependency] private IWindowManager _clyde = null!;
+        public IWindowManager Clyde => _clyde;
         [Dependency] private IResourceManager _manager = default!;
         [Dependency] private IFontManager _fontManager = null!;
         public IFontManager FontManager => _fontManager;

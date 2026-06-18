@@ -3,11 +3,11 @@ using Robust.Client.Audio;
 using Robust.Client.Audio.Midi;
 using Robust.Client.Configuration;
 using Robust.Client.Console;
-using Robust.Client.Debugging;
 using Robust.Client.GameObjects;
 using Robust.Client.GameStates;
 using Robust.Client.Graphics;
 using Robust.Client.Graphics.Clyde;
+using Robust.Client.Graphics.Headless;
 using Robust.Client.Graphics.FontManagement;
 using Robust.Client.HWId;
 using Robust.Client.Input;
@@ -29,7 +29,6 @@ using Robust.Client.Timing;
 using Robust.Client.Upload;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.RichText;
-using Robust.Client.UserInterface.Themes;
 using Robust.Client.UserInterface.XAML.Proxy;
 using Robust.Client.Utility;
 using Robust.Client.ViewVariables;
@@ -43,7 +42,6 @@ using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Network.Transfer;
-using Robust.Shared.Physics;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Reflection;
@@ -118,9 +116,9 @@ namespace Robust.Client
             switch (mode)
             {
                 case GameController.DisplayMode.Headless:
-                    deps.Register<IClyde, ClydeHeadless>();
-                    deps.Register<IClipboardManager, ClydeHeadless>();
-                    deps.Register<IClydeInternal, ClydeHeadless>();
+                    deps.Register<IWindowManager, HeadlessWindowManager>();
+                    deps.Register<IClipboardManager, HeadlessWindowManager>();
+                    deps.Register<IWindowManagerInternal, HeadlessWindowManager>();
                     deps.Register<IAudioManager, HeadlessAudioManager>();
                     deps.Register<IAudioInternal, HeadlessAudioManager>();
                     deps.Register<IInputManager, InputManager>();
@@ -129,9 +127,9 @@ namespace Robust.Client
                     deps.Register<ISystemFontManagerInternal, SystemFontManagerFallback>();
                     break;
                 case GameController.DisplayMode.Clyde:
-                    deps.Register<IClyde, Clyde>();
+                    deps.Register<IWindowManager, Clyde>();
                     deps.Register<IClipboardManager, Clyde>();
-                    deps.Register<IClydeInternal, Clyde>();
+                    deps.Register<IWindowManagerInternal, Clyde>();
                     deps.Register<IAudioManager, AudioManager>();
                     deps.Register<IAudioInternal, AudioManager>();
                     deps.Register<IInputManager, ClydeInputManager>();

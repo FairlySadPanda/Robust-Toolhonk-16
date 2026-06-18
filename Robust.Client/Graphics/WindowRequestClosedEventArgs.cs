@@ -2,9 +2,9 @@
 {
     public readonly struct WindowRequestClosedEventArgs
     {
-        public IClydeWindow Window { get; }
+        public IRobustWindow Window { get; }
 
-        public WindowRequestClosedEventArgs(IClydeWindow window)
+        public WindowRequestClosedEventArgs(IRobustWindow window)
         {
             Window = window;
         }

@@ -15,7 +15,7 @@ namespace Robust.Client.ResourceManagement
     internal sealed class ShaderSourceResource : BaseResource
     {
         [ViewVariables]
-        internal ClydeHandle ClydeHandle { get; private set; }
+        internal Handle ClydeHandle { get; private set; }
 
         [ViewVariables]
         internal ParsedShader ParsedShader { get; private set; } = default!;
@@ -30,7 +30,7 @@ namespace Robust.Client.ResourceManagement
                 ParsedShader = ShaderParser.Parse(reader, manager);
             }
 
-            ClydeHandle = dependencies.Resolve<IClydeInternal>().LoadShader(ParsedShader, path.ToString());
+            ClydeHandle = dependencies.Resolve<IWindowManagerInternal>().LoadShader(ParsedShader, path.ToString());
         }
 
         public override void Reload(IDependencyCollection dependencies, ResPath path, CancellationToken ct = default)
@@ -60,7 +60,7 @@ namespace Robust.Client.ResourceManagement
                 }
             }
 
-            dependencies.Resolve<IClydeInternal>().ReloadShader(ClydeHandle, ParsedShader);
+            dependencies.Resolve<IWindowManagerInternal>().ReloadShader(ClydeHandle, ParsedShader);
         }
     }
 }

@@ -9,14 +9,14 @@ namespace Robust.Client.Graphics
         public string Title = "";
         public bool Maximized;
         public bool Visible = true;
-        public IClydeMonitor? Monitor;
+        public IMonitor? Monitor;
         public bool Fullscreen;
 
         /// <summary>
         /// The window that will "own" this window.
         /// Owned windows always appear on top of their owners and have some other misc behavior depending on the OS.
         /// </summary>
-        public IClydeWindow? Owner;
+        public IRobustWindow? Owner;
 
         /// <summary>
         /// Controls where a window is initially placed when created.

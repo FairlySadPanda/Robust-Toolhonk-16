@@ -42,7 +42,7 @@ namespace Robust.Client.Placement
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IBaseClient _baseClient = default!;
         [Dependency] private IOverlayManager _overlayManager = default!;
-        [Dependency] internal IClyde Clyde = default!;
+        [Dependency] internal IWindowManager Clyde = default!;
 
         private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded";
 

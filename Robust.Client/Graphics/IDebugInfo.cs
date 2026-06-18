@@ -1,6 +1,6 @@
 namespace Robust.Client.Graphics
 {
-    internal interface IClydeDebugInfo
+    internal interface IDebugInfo
     {
         OpenGLVersion OpenGLVersion { get; }
 

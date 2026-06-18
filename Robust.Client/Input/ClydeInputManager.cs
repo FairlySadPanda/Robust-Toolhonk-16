@@ -7,7 +7,7 @@ namespace Robust.Client.Input
 {
     internal sealed partial class ClydeInputManager : InputManager
     {
-        [Dependency] private IClydeInternal _clyde = default!;
+        [Dependency] private IWindowManagerInternal _clyde = default!;
 
         public override ScreenCoordinates MouseScreenPosition => _clyde.MouseScreenPosition;
 

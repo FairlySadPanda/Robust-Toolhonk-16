@@ -108,14 +108,14 @@ namespace Robust.Client.UserInterface
         ICursor? WorldCursor { get; set; }
 
         void PushModal(Control modal);
-        WindowRoot CreateWindowRoot(IClydeWindow window);
-        void DestroyWindowRoot(IClydeWindow window);
+        WindowRoot CreateWindowRoot(IRobustWindow window);
+        void DestroyWindowRoot(IRobustWindow window);
 
         /// <summary>
         /// Get the UI root associated with a window.
         /// </summary>
         /// <returns>Null if the window has no UI root.</returns>
-        WindowRoot? GetWindowRoot(IClydeWindow window);
+        WindowRoot? GetWindowRoot(IRobustWindow window);
 
         IEnumerable<UIRoot> AllRoots { get; }
 

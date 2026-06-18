@@ -9,7 +9,7 @@ namespace Robust.Client.UserInterface.CustomControls;
 /// Used to find the map position that visible pixels originate from so that severe distortion shaders do not make interaction nigh-impossible.
 /// </summary>
 [ByRefEvent]
-public record struct PixelToMapEvent(Vector2 LocalPosition, IViewportControl Control, IClydeViewport Viewport)
+public record struct PixelToMapEvent(Vector2 LocalPosition, IViewportControl Control, IViewport Viewport)
 {
     /// <summary>
     /// The local position of the pixel within the <see cref="Control"/> that we are trying to convert to a map position.
@@ -30,5 +30,5 @@ public record struct PixelToMapEvent(Vector2 LocalPosition, IViewportControl Con
     /// <summary>
     /// The viewport being displayed by the control we are considering.
     /// </summary>
-    public readonly IClydeViewport Viewport = Viewport;
+    public readonly IViewport Viewport = Viewport;
 }

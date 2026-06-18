@@ -28,7 +28,7 @@ namespace Robust.Client.Graphics.Clyde
                 _clyde = clyde;
                 _entities = entities;
 
-                var white = _clyde.GetStockTexture(ClydeStockTexture.White);
+                var white = _clyde.GetStockTexture(StockTexture.White);
                 DrawingHandleScreen = new DrawingHandleScreenImpl(white, this);
                 DrawingHandleWorld = new DrawingHandleWorldImpl(white, this);
             }

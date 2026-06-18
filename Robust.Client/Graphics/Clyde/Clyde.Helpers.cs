@@ -25,7 +25,7 @@ namespace Robust.Client.Graphics.Clyde
             CheckGlError();
         }
 
-        private void SetTexture(TextureUnit unit, ClydeHandle textureId)
+        private void SetTexture(TextureUnit unit, Handle textureId)
         {
             var glHandle = _loadedTextures[textureId].OpenGLObject;
             GL.ActiveTexture(unit);
@@ -72,7 +72,7 @@ namespace Robust.Client.Graphics.Clyde
 
         // Sets up uniforms (It'd be nice to move this, or make some contextual stuff implicit, but things got complicated.)
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private void SetupGlobalUniformsImmediate(GLShaderProgram program, ClydeTexture? tex)
+        private void SetupGlobalUniformsImmediate(GLShaderProgram program, OwnedTexture? tex)
         {
             SetupGlobalUniformsImmediate(program, tex?.IsSrgb ?? false);
         }

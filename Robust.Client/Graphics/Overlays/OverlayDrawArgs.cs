@@ -27,7 +27,7 @@ namespace Robust.Client.Graphics
         /// <summary>
         ///     The viewport that is rendering this viewport.
         /// </summary>
-        public readonly IClydeViewport Viewport;
+        public readonly IViewport Viewport;
 
         /// <summary>
         ///     The drawing handle that you can draw with.
@@ -65,7 +65,7 @@ namespace Robust.Client.Graphics
         internal OverlayDrawArgs(
             OverlaySpace space,
             IViewportControl? viewportControl,
-            IClydeViewport viewport,
+            IViewport viewport,
             IRenderHandle renderHandle,
             in UIBox2i viewportBounds,
             in EntityUid mapUid,

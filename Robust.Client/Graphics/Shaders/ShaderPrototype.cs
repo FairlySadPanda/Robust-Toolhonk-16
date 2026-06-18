@@ -57,7 +57,7 @@ namespace Robust.Client.Graphics
             switch (Kind)
             {
                 case ShaderKind.Source:
-                    instance = IoCManager.Resolve<IClydeInternal>().InstanceShader(_source!);
+                    instance = IoCManager.Resolve<IWindowManagerInternal>().InstanceShader(_source!);
                     _applyDefaultParameters(instance);
                     break;
 
@@ -73,7 +73,7 @@ namespace Robust.Client.Graphics
                             blend = parsed;
                     }
 
-                    instance = IoCManager.Resolve<IClydeInternal>().InstanceShader(_source!, hasLight, blend);
+                    instance = IoCManager.Resolve<IWindowManagerInternal>().InstanceShader(_source!, hasLight, blend);
                     break;
 
                 default:

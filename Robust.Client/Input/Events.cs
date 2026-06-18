@@ -183,7 +183,7 @@ namespace Robust.Client.Input
 
     public sealed class MouseEnterLeaveEventArgs : EventArgs
     {
-        public IClydeWindow Window { get; }
+        public IRobustWindow Window { get; }
 
         /// <summary>
         ///     True if the mouse ENTERED the window, false if it LEFT the window.
@@ -191,7 +191,7 @@ namespace Robust.Client.Input
         public bool Entered { get; }
 
         // ALL the parameters!
-        public MouseEnterLeaveEventArgs(IClydeWindow window, bool entered)
+        public MouseEnterLeaveEventArgs(IRobustWindow window, bool entered)
         {
             Window = window;
             Entered = entered;

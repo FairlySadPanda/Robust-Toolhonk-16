@@ -39,14 +39,14 @@ namespace Robust.Client.ResourceManagement
             var loadStepData = new LoadStepData {Path = path};
             var manager = dependencies.Resolve<IResourceManager>();
             LoadPreTexture(manager, loadStepData);
-            LoadTexture(dependencies.Resolve<IClyde>(), loadStepData);
+            LoadTexture(dependencies.Resolve<IWindowManager>(), loadStepData);
             LoadPostTexture(loadStepData);
             LoadFinish(dependencies.Resolve<IResourceCacheInternal>(), loadStepData);
 
             loadStepData.AtlasSheet.Dispose();
         }
 
-        internal static void LoadTexture(IClyde clyde, LoadStepData loadStepData)
+        internal static void LoadTexture(IWindowManager clyde, LoadStepData loadStepData)
         {
             loadStepData.AtlasTexture = clyde.LoadTextureFromImage(
                 loadStepData.AtlasSheet,

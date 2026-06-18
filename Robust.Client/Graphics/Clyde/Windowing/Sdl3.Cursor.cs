@@ -13,7 +13,7 @@ internal partial class Clyde
 {
     private sealed partial class Sdl3WindowingImpl
     {
-        private readonly Dictionary<ClydeHandle, WinThreadCursorReg> _winThreadCursors = new();
+        private readonly Dictionary<Handle, WinThreadCursorReg> _winThreadCursors = new();
         private readonly CursorImpl[] _standardCursors = new CursorImpl[(int)StandardCursorShape.CountCursors];
 
         public ICursor CursorGetStandard(StandardCursorShape shape)
@@ -132,9 +132,9 @@ internal partial class Clyde
         {
             private readonly bool _standard;
             public Sdl3WindowingImpl Owner { get; }
-            public ClydeHandle Id { get; private set; }
+            public Handle Id { get; private set; }
 
-            public CursorImpl(Sdl3WindowingImpl clyde, ClydeHandle id, bool standard)
+            public CursorImpl(Sdl3WindowingImpl clyde, Handle id, bool standard)
             {
                 _standard = standard;
                 Owner = clyde;

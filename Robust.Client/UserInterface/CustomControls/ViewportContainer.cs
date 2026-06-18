@@ -14,11 +14,11 @@ namespace Robust.Client.UserInterface.CustomControls
     [Virtual]
     public partial class ViewportContainer : Control, IViewportControl
     {
-        [Dependency] private IClyde _displayManager = default!;
+        [Dependency] private IWindowManager _displayManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private IInputManager _inputManager = default!;
 
-        public IClydeViewport? Viewport { get; set; }
+        public IViewport? Viewport { get; set; }
 
         private Vector2 _viewportResolution = new Vector2(1f, 1f);
 

@@ -9,7 +9,7 @@ namespace Robust.Client.Console.Commands
     [UsedImplicitly]
     public sealed partial class LsMonitorCommand : LocalizedCommands
     {
-        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IWindowManager _clyde = default!;
 
         public override string Command => "lsmonitor";
 
@@ -26,7 +26,7 @@ namespace Robust.Client.Console.Commands
     [UsedImplicitly]
     public sealed partial class MonitorInfoCommand : LocalizedCommands
     {
-        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IWindowManager _clyde = default!;
 
         public override string Command => "monitorinfo";
 
@@ -53,7 +53,7 @@ namespace Robust.Client.Console.Commands
     [UsedImplicitly]
     public sealed partial class SetMonitorCommand : LocalizedCommands
     {
-        [Dependency] private IClyde _clyde = default!;
+        [Dependency] private IWindowManager _clyde = default!;
 
         public override string Command => "setmonitor";
 

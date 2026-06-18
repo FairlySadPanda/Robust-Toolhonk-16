@@ -2,11 +2,11 @@
 {
     public readonly struct WindowContentScaleEventArgs
     {
-        public WindowContentScaleEventArgs(IClydeWindow window)
+        public WindowContentScaleEventArgs(IRobustWindow window)
         {
             Window = window;
         }
 
-        public IClydeWindow Window { get; }
+        public IRobustWindow Window { get; }
     }
 }

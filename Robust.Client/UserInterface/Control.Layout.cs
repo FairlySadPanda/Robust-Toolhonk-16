@@ -212,7 +212,7 @@ namespace Robust.Client.UserInterface
             }
         }
 
-        [ViewVariables] public virtual IClydeWindow? Window => Root?.Window;
+        [ViewVariables] public virtual IRobustWindow? Window => Root?.Window;
 
         [ViewVariables]
         public virtual ScreenCoordinates ScreenCoordinates

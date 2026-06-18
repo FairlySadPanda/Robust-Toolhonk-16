@@ -58,7 +58,7 @@ namespace Robust.Client.Graphics.Clyde
 
         // NOTE: in engine we pretend the framebuffer size is the screen size..
         // For practical reasons like UI rendering.
-        public IClydeWindow MainWindow => _mainWindow?.Handle ??
+        public IRobustWindow MainWindow => _mainWindow?.Handle ??
                                           throw new InvalidOperationException("Windowing is not initialized");
 
         public Vector2i ScreenSize => _mainWindow?.FramebufferSize ??
@@ -67,7 +67,7 @@ namespace Robust.Client.Graphics.Clyde
         public bool IsFocused => _mainWindow?.IsFocused ??
                                  throw new InvalidOperationException("Windowing is not initialized");
 
-        public IEnumerable<IClydeWindow> AllWindows => _windowHandles;
+        public IEnumerable<IRobustWindow> AllWindows => _windowHandles;
 
         public Vector2 DefaultWindowScale => _mainWindow?.WindowScale ??
                                              throw new InvalidOperationException("Windowing is not initialized");
@@ -298,7 +298,7 @@ namespace Robust.Client.Graphics.Clyde
             _windowing!.WindowRequestAttention(_mainWindow!);
         }
 
-        public IClydeWindow CreateWindow(WindowCreateParameters parameters)
+        public IRobustWindow CreateWindow(WindowCreateParameters parameters)
         {
             DebugTools.AssertNotNull(_windowing);
             DebugTools.AssertNotNull(_glContext);
@@ -495,7 +495,7 @@ namespace Robust.Client.Graphics.Clyde
             public bool IsMinimized;
             public string Title = "";
             public bool IsVisible;
-            public IClydeWindow? Owner;
+            public IRobustWindow? Owner;
 
             public bool DisposeOnClose;
 

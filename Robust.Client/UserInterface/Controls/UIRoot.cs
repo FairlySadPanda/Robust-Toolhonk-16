@@ -14,7 +14,7 @@ namespace Robust.Client.UserInterface.Controls
             internal set => throw new InvalidOperationException();
         }
 
-        public new virtual IClydeWindow? Window => null;
+        public new virtual IRobustWindow? Window => null;
 
         public Color? BackgroundColor { get; set; }
 

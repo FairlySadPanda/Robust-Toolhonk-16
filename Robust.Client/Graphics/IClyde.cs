@@ -20,14 +20,14 @@ namespace Robust.Client.Graphics
     {
         internal bool IsInitialized { get; }
 
-        IClydeWindow MainWindow { get; }
+        IRobustWindow MainWindow { get; }
         IRenderTarget MainWindowRenderTarget => MainWindow.RenderTarget;
 
         Vector2i ScreenSize { get; }
 
         bool IsFocused { get; }
 
-        IEnumerable<IClydeWindow> AllWindows { get; }
+        IEnumerable<IRobustWindow> AllWindows { get; }
 
         /// <summary>
         ///     The default scale ratio for window contents, given to us by the OS.
@@ -156,6 +156,6 @@ namespace Robust.Client.Graphics
 
         IEnumerable<IClydeMonitor> EnumerateMonitors();
 
-        IClydeWindow CreateWindow(WindowCreateParameters parameters);
+        IRobustWindow CreateWindow(WindowCreateParameters parameters);
     }
 }

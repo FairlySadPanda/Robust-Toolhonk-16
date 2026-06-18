@@ -28,12 +28,12 @@ namespace Robust.Client.Graphics.Clyde
     {
         // Would it make sense to report a fake resolution like 720p here so code doesn't break? idk.
         public bool IsInitialized { get; private set; }
-        public IClydeWindow MainWindow { get; }
+        public IRobustWindow MainWindow { get; }
         public Vector2i ScreenSize => (1280, 720);
-        public IEnumerable<IClydeWindow> AllWindows => _windows;
+        public IEnumerable<IRobustWindow> AllWindows => _windows;
         public Vector2 DefaultWindowScale => new Vector2(1, 1);
         public bool IsFocused => true;
-        private readonly List<IClydeWindow> _windows = new();
+        private readonly List<IRobustWindow> _windows = new();
         private int _nextWindowId = 2;
         private long _nextViewportId = 1;
 
@@ -257,7 +257,7 @@ namespace Robust.Client.Graphics.Clyde
             yield break;
         }
 
-        public IClydeWindow CreateWindow(WindowCreateParameters parameters)
+        public IRobustWindow CreateWindow(WindowCreateParameters parameters)
         {
             var window = new DummyWindow(CreateRenderTarget((123, 123), default))
             {
@@ -564,7 +564,7 @@ namespace Robust.Client.Graphics.Clyde
             }
         }
 
-        private sealed class DummyWindow : IClydeWindow
+        private sealed class DummyWindow : IRobustWindow
         {
             public DummyWindow(IRenderTarget renderTarget)
             {

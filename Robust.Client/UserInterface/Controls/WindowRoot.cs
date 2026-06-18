@@ -9,7 +9,7 @@ namespace Robust.Client.UserInterface.Controls
         private PopupContainer? _modalRoot;
         private LayoutContainer? _popupRoot;
 
-        internal WindowRoot(IClydeWindow window)
+        internal WindowRoot(IRobustWindow window)
         {
             Window = window;
         }
@@ -21,7 +21,7 @@ namespace Robust.Client.UserInterface.Controls
         /// </summary>
         internal bool UIScaleUpdateNeeded { get; set; }
 
-        public override IClydeWindow Window { get; }
+        public override IRobustWindow Window { get; }
 
         /// <summary>
         /// Disable automatic scaling of window <see cref="UIScale"/> based on resolution.

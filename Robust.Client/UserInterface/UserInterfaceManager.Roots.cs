@@ -18,7 +18,7 @@ internal sealed partial class UserInterfaceManager
     private readonly Dictionary<WindowId, WindowRoot> _windowsToRoot = new();
     public IEnumerable<UIRoot> AllRoots => _roots;
 
-    public WindowRoot CreateWindowRoot(IClydeWindow window)
+    public WindowRoot CreateWindowRoot(IRobustWindow window)
     {
         if (_windowsToRoot.ContainsKey(window.Id))
         {
@@ -48,7 +48,7 @@ internal sealed partial class UserInterfaceManager
         return newRoot;
     }
 
-    public void DestroyWindowRoot(IClydeWindow window)
+    public void DestroyWindowRoot(IRobustWindow window)
     {
         // Destroy window root if this window had one.
         if (!_windowsToRoot.TryGetValue(window.Id, out var root))
@@ -63,7 +63,7 @@ internal sealed partial class UserInterfaceManager
         root.RemoveAllChildren();
     }
 
-    public WindowRoot? GetWindowRoot(IClydeWindow window)
+    public WindowRoot? GetWindowRoot(IRobustWindow window)
     {
         return !_windowsToRoot.TryGetValue(window.Id, out var root) ? null : root;
     }
